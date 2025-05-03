@@ -30,10 +30,11 @@ class DatabaseService {
   Future<void> _createTables(Database db, int version) async {
     await db.execute('''
       CREATE TABLE reclamation (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        id_client INTEGER NOT NULL,
+        id_reclam INTEGER PRIMARY KEY AUTOINCREMENT,
+        id_util INTEGER NOT NULL,
+        id_equipement INTEGER NOT NULL,
         description TEXT NOT NULL,
-        date TEXT NOT NULL,
+        dateCreation TEXT NOT NULL,
         statut TEXT NOT NULL
       )
     ''');
@@ -56,12 +57,12 @@ class DatabaseService {
       'reclamation',
       reclamation.toMap(),
       where: 'id = ?',
-      whereArgs: [reclamation.id],
+      whereArgs: [reclamation.idReclam],
     );
   }
 
   Future<void> deleteReclamation(int id) async {
     final db = await database;
-    await db.delete('reclamation', where: 'id = ?', whereArgs: [id]);
+    await db.delete('reclamation', where: 'id_reclam = ?', whereArgs: [id]);
   }
 }
