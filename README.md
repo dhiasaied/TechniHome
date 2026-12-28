@@ -46,7 +46,7 @@ TechniHome organizes the information needed to look after a property: buildings,
 
 ## Project Architecture
 
-The code follows a layered structure inspired by MVVM.
+The code follows a layered structure based on MVVM.
 
 | Layer | Location | Responsibility |
 |---|---|---|
